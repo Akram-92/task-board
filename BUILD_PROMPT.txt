@@ -1,0 +1,109 @@
+Set up and customize the task board in this folder for me. Use the included source code as the starting point, preserve its existing functionality, test the finished application, and deploy it to my own account when account access and DNS are available.
+
+MY SETTINGS
+
+Brand name = [MY BUSINESS NAME]
+App name = To Do
+Logo = [MY LOGO FILE OR URL]
+Allowed sign-in email = [MY EMAIL ADDRESS]
+Board hostname = [tasks.mydomain.com]
+Calendar timezone = [America/Vancouver OR MY IANA TIMEZONE]
+Cloudflare account = [MY CLOUDFLARE ACCOUNT EMAIL OR ID]
+
+If a setting is still missing, complete the independent local work and ask for the specific information needed for setup. Use the included placeholder logo until I provide my logo. Confirm the intended Cloudflare account before creating resources.
+
+The application should make small tasks and active projects easy to see and move forward. Start with empty projects and tasks. Task scheduling uses calendar dates only.
+
+SOURCE AND TECHNOLOGY
+
+This is a React and TypeScript application using Vite with the official Cloudflare Vite plugin, Cloudflare Workers, D1, Tiptap, dnd-kit, Lucide icons, and locally bundled Inter.
+
+Read README.md, inspect the source, and use the included package lock. Branding is centralized in shared/branding.ts. Deployment settings are in wrangler.jsonc and currently use example addresses, an empty route list, and a placeholder D1 ID. Set these to my own resources. Generate new secrets for my deployment.
+
+Implement any required setup changes in readable code. Check current official Cloudflare documentation for platform setup, supported versions, and pricing. Keep the service suitable for free personal use and ask before enabling a paid product.
+
+LAYOUT AND DESIGN
+
+Keep the polished light interface, locally bundled Inter font, white header, compact desktop sidebar, and seven white day columns. The desktop header is approximately 68px high and the sidebar approximately 216px wide.
+
+Place my logo and the app name in the header. Put Sign out and New task on the right. Above the board, show This week for the current week, otherwise Weekly board, with the date range underneath. Include Today, Previous week, and Next week controls.
+
+Show Monday through Sunday in chronological order. Highlight today with a Today pill and subtle column outline. Use these consistent weekday header colors across weeks.
+
+Monday       #2563EB with white text
+Tuesday      #087E84 with white text
+Wednesday    #7439D5 with white text
+Thursday     #FFBD3E with #3C2600 text
+Friday       #C62B72 with white text
+Saturday     #25813F with white text
+Sunday       #FB7557 with #39190F text
+
+Headers span the column width, have rounded top-left and top-right corners, and square lower corners. Use approximately 12px outer column corners. Column bodies are white.
+
+Task cards are white with subtle borders, rounded corners, and soft shadows. Use the existing shadow of 0 1px 2px #18284d14, 0 3px 7px #18284d13 and a slightly stronger hover/focus shadow.
+
+MONTHLY CALENDAR AND PROJECTS
+
+Place the compact monthly calendar at the top of the left sidebar, above Projects. Use a Monday-first grid, month and year, previous and next month arrows, muted adjacent-month dates, a blue circle for today, and a pale blue highlight for the board's displayed week.
+
+Selecting a date opens its Monday-through-Sunday week. Browsing months alone keeps the board week in place until a date is selected. Coordinate board week navigation with the calendar. Today resets both to the current date. Support keyboard date navigation and month, year, leap-year, and daylight saving boundaries.
+
+Below the calendar, show Projects, All tasks, the project list with consistent color dots, and New project. Support adding and renaming projects and filtering all board lanes by project.
+
+TASK EDITOR
+
+Create a task by double-clicking empty column space, clicking + Task in a column, or using New task. Focus the title and preselect the relevant date. The header button uses today in the current week and Monday in another week.
+
+The modal includes a required action title up to 160 characters, date picker, optional project, and optional rich text description. Allow an existing project, inline creation of a new project, or No project. Rich text supports bold, italic, bulleted and numbered lists, links, undo, and redo.
+
+Cards show a checkbox, title, brief description preview, optional project, and six-dot drag handle. Clicking a card opens editing. Deletion requires confirmation. Preserve editor drafts on save failure and show an error with a retry path.
+
+ORDERING AND RESCHEDULING
+
+Drag cards within a day or into another day. Hovering over the top half of a card shows an insertion line above it, and the bottom half shows a line below it. Dropping saves the chosen position. A move between days saves both the date and position atomically.
+
+Dropping in an empty day or empty column space appends the task. Persist the order in D1 across reloads and devices. Reordering while filtering projects also preserves hidden tasks in the full day's order. Support touch dragging and date-picker rescheduling. Option/Alt plus Up or Down on a focused handle reorders within its day.
+
+Handle retries, concurrent updates, moved or deleted anchors, and failed saves consistently. Repeating a successful placement request keeps a single task in the correct position.
+
+COMPLETION AND OVERDUE
+
+Completing a task moves it immediately to the bottom of its assigned day's column and persists that position. Show the checked state, subdued title, and strikethrough. Reopening retains its current saved position. Repeating an already completed request keeps its order stable.
+
+In the current-week view, show unfinished tasks dated before today in a separate Overdue lane left of Monday. Each card appears only once and displays its original date. Keep that date until the task is rescheduled. Allow dragging from Overdue onto a day above or below another card. Completing an overdue task removes it from Overdue and keeps it on its stored date. Browsing a past week shows tasks on their stored dates.
+
+RESPONSIVE BEHAVIOR
+
+On phones, use a compact project selector with project controls and a collapsible Calendar button above it. Allow day columns to scroll horizontally inside the board with approximately 156px minimum column widths. Keep the overall page fitted to the viewport. Provide readable labels, visible focus, accessible dialogs, and touch targets.
+
+PRIVATE BRANDED LOGIN
+
+Use the included application-owned sign-in screen with my logo and name, a centered white card, and light gray background. The flow is email, six-digit one-time code, verification in the same browser, then board access.
+
+Send exclusively to the configured allowed email and enforce this on the server and restricted Cloudflare email binding. Configure my verified destination and a dedicated sending domain or subdomain where needed. Preserve existing website and business mail records. Disable sent-email content previews for the sender domain.
+
+Keep cryptographically random codes and tokens, ten-minute code expiry, at most five verification attempts, atomic single-use redemption, hashed session tokens, code HMACs, Worker secrets, Secure/HttpOnly/SameSite cookies, seven-day sessions, and working sign-out.
+
+Keep the delivery limits of one request per minute, six per hour, and twenty per day. Unknown addresses receive a generic response and cannot sign in. Keep codes, tokens, and secrets out of logs.
+
+Protect board pages, APIs, and application assets with server-side session checks, exposing only the sign-in endpoints and required public logo. Signed-out board requests redirect to login. The API returns 401 without task data. Preserve same-origin protection for mutations and forms. Local loopback access is permitted only in development.
+
+DATA AND DEPLOYMENT
+
+Use the three included D1 migrations. Tasks store their UUID, title, nullable project, rich text document, calendar date, completion state, and sort order. Use validated inputs, safe links, parameterized SQL, and atomic placement/completion operations. Dates follow the configured calendar timezone.
+
+Connect my Cloudflare account, create my D1 database, configure owner and sender email, generate a fresh OTP_SIGNING_KEY, and set the final HTTPS origin and hostname route.
+
+For Cloudflare-managed DNS, use a Worker custom domain. For externally authoritative DNS, inspect my actual setup and use a supported hostname configuration. Use Cloudflare for SaaS when the chosen DNS arrangement requires it and it is available. Change only application-specific records.
+
+Keep workers_dev and preview_urls false in production. Use isolated local or staging data for testing, verify real email delivery and my sign-in, and retire temporary public previews after launch.
+
+VERIFICATION AND HANDOFF
+
+Verify desktop and mobile creation, formatting, projects, filtering, editing, deletion, drag ordering, cross-day insertion, empty-day moves, date-picker rescheduling, completion-to-bottom, reopening, and persistence after reload.
+
+Verify Overdue across Sunday-to-Monday, calendar month/year boundaries, keyboard use, Today reset, and failure/retry behavior. Verify signed-out protection, unauthorized email rejection, code expiry and reuse rejection, sign-out, and owner sign-in with a saved task.
+
+Run type checking, the production build, and the included authentication test. Deliver my configured source and deployment, update the setup documentation, and report the live URL, completed checks, and any specific step that needs my participation.
+
+Start by inspecting and running the included source, then carry the setup through to completion.

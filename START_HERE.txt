@@ -1,0 +1,18 @@
+TASK BOARD STARTER
+
+1. Extract this ZIP and open the task-board-starter folder in Codex.
+2. Open BUILD_PROMPT.txt, replace the settings at the top with your details,
+   and paste the prompt into Codex.
+3. Codex can customize and test the included application, then help connect
+   your own Cloudflare account, verified email recipient, and domain.
+
+For a local preview, follow README.md.
+
+Branding is in shared/branding.ts. Replace public/logo.svg and
+public/favicon.svg with your own assets. Deployment settings are in
+wrangler.jsonc.
+
+The archive contains source code, dependency versions, schema migrations,
+the build prompt, and setup instructions. It starts with an empty local
+database. The Cloudflare database ID is a placeholder, routes are empty,
+and email settings use reserved example.com addresses.

@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "task-board-starter",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-16",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "task-board-starter",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "LOGIN_EMAIL",
+      "destination_address": "owner@example.com"
+    }
+  ],
+  "vars": {
+    "BOARD_ORIGIN": "https://tasks.example.com",
+    "AUTH_MODE": "board",
+    "LOGIN_FROM": "tasks@login-mail.example.com",
+    "OWNER_EMAIL": "owner@example.com",
+    "ACCESS_ISSUER": "",
+    "ACCESS_AUD": ""
+  }
+}
