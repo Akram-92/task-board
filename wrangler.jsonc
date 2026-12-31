@@ -35,6 +35,6 @@
     "LOGIN_FROM": "tasks@login-mail.example.com",
     "OWNER_EMAIL": "owner@example.com",
     "ACCESS_ISSUER": "",
-    "ACCESS_AUD": ""
+    //"ACCESS_AUD": ""
   }
 }
